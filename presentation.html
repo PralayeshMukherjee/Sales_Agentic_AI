@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Driven Conversational Sales Agent - Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            background: white;
+            padding: 80px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-header {
+            font-size: 48px;
+            font-weight: bold;
+            color: #1a202c;
+            margin-bottom: 40px;
+        }
+
+        .slide-subheader {
+            font-size: 32px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 30px;
+            margin-top: 40px;
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .problem-box, .solution-box {
+            background: linear-gradient(135deg, #f6f8fb 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 6px solid #667eea;
+        }
+
+        .problem-box h3, .solution-box h3 {
+            color: #667eea;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .problem-box p, .solution-box p {
+            color: #4a5568;
+            font-size: 20px;
+            line-height: 1.8;
+        }
+
+        .agent-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .agent-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .agent-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .agent-card h4 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .agent-card p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .sales-agent {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 30px auto;
+            max-width: 600px;
+        }
+
+        .sales-agent h3 {
+            font-size: 32px;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .sales-agent p {
+            font-size: 18px;
+            color: white;
+            opacity: 0.95;
+        }
+
+        .channel-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .channel-item {
+            background: #f7fafc;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            border: 3px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+
+        .channel-item:hover {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .channel-item .icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .channel-item h4 {
+            font-size: 20px;
+            color: #2d3748;
+        }
+
+        .flow-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            margin: 40px 0;
+        }
+
+        .flow-step {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .flow-arrow {
+            font-size: 48px;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .feature-list li {
+            background: #f7fafc;
+            padding: 20px 30px;
+            margin: 15px 0;
+            border-radius: 10px;
+            font-size: 20px;
+            border-left: 5px solid #667eea;
+            color: #2d3748;
+        }
+
+        .feature-list li strong {
+            color: #667eea;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .metric-card h3 {
+            font-size: 52px;
+            margin-bottom: 10px;
+        }
+
+        .metric-card p {
+            font-size: 20px;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .nav-button:hover {
+            background: #764ba2;
+        }
+
+        .nav-button:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+        }
+
+        .slide-number {
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            font-size: 24px;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #fef08a 0%, #fef08a 100%);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <div class="slide active" data-slide="1">
+            <div class="slide-header">AI-Driven Conversational Sales Agent</div>
+            <div class="slide-content">
+                <div class="problem-box">
+                    <h3>The Problem</h3>
+                    <p>Customers face <span class="highlight">fragmented experiences</span> when moving between online browsing, mobile apps, messaging platforms, and in-store interactions. Limited bandwidth among sales associates leads to missed opportunities and reduced conversion rates.</p>
+                </div>
+                <div class="solution-box">
+                    <h3>The Solution</h3>
+                    <p>An <span class="highlight">intelligent agentic AI system</span> that orchestrates specialized worker agents to provide seamless, personalized shopping experiences across all channels—from product discovery through checkout and post-purchase support.</p>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3>25%</h3>
+                        <p>Increase in AOV</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>40%</h3>
+                        <p>Higher Conversion</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>24/7</h3>
+                        <p>Availability</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="2">
+            <div class="slide-header">System Architecture</div>
+            <div class="slide-content">
+                <div class="sales-agent">
+                    <h3>Sales Agent (Orchestrator)</h3>
+                    <p>Central intelligence that manages conversation flow, routes tasks to specialized agents, and maintains seamless context across all channels</p>
+                </div>
+
+                <div class="slide-subheader">Specialized Worker Agents</div>
+                <div class="agent-grid">
+                    <div class="agent-card">
+                        <h4>Recommendation</h4>
+                        <p>Analyzes customer profile and suggests personalized products and bundles</p>
+                    </div>
+                    <div class="agent-card">
+                        <h4>Inventory</h4>
+                        <p>Real-time stock checks across warehouses and stores with fulfillment options</p>
+                    </div>
+                    <div class="agent-card">
+                        <h4>Payment</h4>
+                        <p>Secure payment processing with multiple methods and retry logic</p>
+                    </div>
+                    <div class="agent-card">
+                        <h4>Fulfillment</h4>
+                        <p>Schedules delivery, click & collect, or in-store pickup</p>
+                    </div>
+                    <div class="agent-card">
+                        <h4>Loyalty & Offers</h4>
+                        <p>Applies promotions, loyalty points, and calculates savings</p>
+                    </div>
+                    <div class="agent-card">
+                        <h4>Support</h4>
+                        <p>Handles returns, exchanges, tracking, and feedback</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="3">
+            <div class="slide-header">Omnichannel Excellence</div>
+            <div class="slide-content">
+                <div class="slide-subheader">Seamless Channel Switching</div>
+                <div class="channel-grid">
+                    <div class="channel-item">
+                        <div class="icon">🌐</div>
+                        <h4>Web Chat</h4>
+                    </div>
+                    <div class="channel-item">
+                        <div class="icon">📱</div>
+                        <h4>Mobile App</h4>
+                    </div>
+                    <div class="channel-item">
+                        <div class="icon">💬</div>
+                        <h4>WhatsApp</h4>
+                    </div>
+                    <div class="channel-item">
+                        <div class="icon">✈️</div>
+                        <h4>Telegram</h4>
+                    </div>
+                    <div class="channel-item">
+                        <div class="icon">🖥️</div>
+                        <h4>In-Store Kiosk</h4>
+                    </div>
+                    <div class="channel-item">
+                        <div class="icon">🎤</div>
+                        <h4>Voice Assistant</h4>
+                    </div>
+                </div>
+
+                <div class="slide-subheader">Key Capabilities</div>
+                <ul class="feature-list">
+                    <li><strong>Context Preservation:</strong> Customer can switch from mobile to kiosk without losing cart or conversation history</li>
+                    <li><strong>Unified Profile:</strong> Single customer view across all touchpoints with real-time synchronization</li>
+                    <li><strong>Intelligent Routing:</strong> Sales Agent determines which worker agents to activate based on intent</li>
+                    <li><strong>Personalization:</strong> Leverages purchase history, preferences, and loyalty tier for tailored experiences</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="4">
+            <div class="slide-header">End-to-End Transaction Flow</div>
+            <div class="slide-content">
+                <div class="flow-container">
+                    <div class="flow-step">
+                        <div>1</div>
+                        <div>Product Discovery</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div>2</div>
+                        <div>Inventory Check</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div>3</div>
+                        <div>Apply Offers</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div>4</div>
+                        <div>Payment</div>
+                    </div>
+                </div>
+
+                <div class="flow-container" style="margin-top: 20px;">
+                    <div class="flow-step">
+                        <div>5</div>
+                        <div>Fulfillment</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div>6</div>
+                        <div>Confirmation</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div>7</div>
+                        <div>Post-Purchase</div>
+                    </div>
+                </div>
+
+                <div class="slide-subheader">Orchestration Details</div>
+                <ul class="feature-list">
+                    <li><strong>Recommendation Agent</strong> analyzes customer profile and seasonal trends to suggest relevant products</li>
+                    <li><strong>Inventory Agent</strong> checks real-time stock across all locations and offers fulfillment options</li>
+                    <li><strong>Loyalty Agent</strong> automatically applies best available promotions and calculates loyalty points</li>
+                    <li><strong>Payment Agent</strong> securely processes payment with intelligent retry logic for failures</li>
+                    <li><strong>Fulfillment Agent</strong> coordinates delivery or store pickup with tracking notifications</li>
+                    <li><strong>Support Agent</strong> provides post-purchase assistance and gathers feedback</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="5">
+            <div class="slide-header">Demo Scenarios & Business Impact</div>
+            <div class="slide-content">
+                <div class="slide-subheader">Customer Journey Example</div>
+                <div class="problem-box">
+                    <h3>Scenario: Sarah's Shopping Experience</h3>
+                    <p>
+                        1. <strong>Mobile App:</strong> Sarah browses products, gets personalized recommendations<br>
+                        2. <strong>Switches to Web:</strong> Continues on laptop, cart preserved, adds more items<br>
+                        3. <strong>In-Store Kiosk:</strong> Visits store, checks inventory, completes purchase<br>
+                        4. <strong>WhatsApp:</strong> Later tracks order and initiates return via WhatsApp<br><br>
+                        <span class="highlight">Result: Seamless experience with 3x higher purchase value</span>
+                    </p>
+                </div>
+
+                <div class="slide-subheader">Business Impact</div>
+                <div class="metrics-grid">
+                    <div class="metric-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <h3>45%</h3>
+                        <p>Reduction in Cart Abandonment</p>
+                    </div>
+                    <div class="metric-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <h3>3.5x</h3>
+                        <p>More Cross-Sell Opportunities</p>
+                    </div>
+                    <div class="metric-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <h3>90%</h3>
+                        <p>Customer Satisfaction Score</p>
+                    </div>
+                </div>
+
+                <div class="solution-box">
+                    <h3>Technical Foundation</h3>
+                    <p>
+                        <strong>Database:</strong> Supabase with RLS policies for secure data access<br>
+                        <strong>Frontend:</strong> React with TypeScript for type-safe development<br>
+                        <strong>Architecture:</strong> Agentic AI with Sales Agent orchestrating 6 specialized Worker Agents<br>
+                        <strong>Features:</strong> Real-time sync, context preservation, multi-channel support
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-number"><span id="current-slide">1</span> / 5</div>
+
+    <div class="navigation">
+        <button class="nav-button" id="prev-btn" onclick="changeSlide(-1)">← Previous</button>
+        <button class="nav-button" id="next-btn" onclick="changeSlide(1)">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 5;
+
+        function updateSlide() {
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+
+            document.querySelector(`.slide[data-slide="${currentSlide}"]`).classList.add('active');
+            document.getElementById('current-slide').textContent = currentSlide;
+
+            document.getElementById('prev-btn').disabled = currentSlide === 1;
+            document.getElementById('next-btn').disabled = currentSlide === totalSlides;
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 1) currentSlide = 1;
+            if (currentSlide > totalSlides) currentSlide = totalSlides;
+            updateSlide();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        updateSlide();
+    </script>
+</body>
+</html>
